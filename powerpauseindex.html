@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerPause - Electricity Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1220;
+    color: #f1f5f9;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #65f5ad;
+}
+
+.logo span {
+    color: white;
+}
+
+header p {
+    color: #94a3b8;
+    margin-top: 6px;
+}
+
+.rate-box, .card, .form-section, .history {
+    background: #172338;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #293951;
+}
+
+.rate-box input {
+    width: 85px;
+    margin-left: 8px;
+}
+
+input, button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+}
+
+input {
+    background: #26364d;
+    color: white;
+    border: 1px solid #40516a;
+    width: 100%;
+    margin-top: 8px;
+}
+
+input:focus {
+    outline: 2px solid #65f5ad;
+}
+
+button {
+    background: #65f5ad;
+    color: #092117;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #65f5ad;
+    font-size: 27px;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+h2.section-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+label {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.add-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.history-item {
+    background: #26364d;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.history-item h3 {
+    margin-bottom: 9px;
+    color: #65f5ad;
+}
+
+.history-item p {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.delete-btn {
+    background: #ef6464;
+    color: white;
+    margin-top: 10px;
+    padding: 8px 12px;
+}
+
+.empty {
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    body { padding: 15px; }
+    .dashboard { grid-template-columns: 1fr; }
+    .main-content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div>
+        <div class="logo">⚡ Power<span>Pause</span></div>
+        <p>Understand your electricity usage. Track your energy.</p>
+    </div>
+
+    <div class="rate-box">
+        <label>Electricity rate (₹/unit)</label>
+        <input type="number" id="rate" value="8" min="0" step="0.01">
+    </div>
+</header>
+
+<section class="dashboard">
+    <div class="card">
+        <h3>Total Appliances</h3>
+        <h2 id="totalDevices">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Daily Consumption</h3>
+        <h2 id="dailyUsage">0 kWh</h2>
+    </div>
+
+    <div class="card">
+        <h3>Estimated Monthly Cost</h3>
+        <h2 id="monthlyCost">₹0</h2>
+    </div>
+</section>
+
+<div class="main-content">
+
+<section class="form-section">
+    <h2 class="section-title">➕ Add Appliance</h2>
+
+    <form id="applianceForm">
+
+        <div class="form-group">
+            <label>Appliance Name</label>
+            <input type="text" id="name" placeholder="Example: Fan" required>
+        </div>
+
+        <div class="form-group">
+            <label>Power Rating (Watts)</label>
+            <input type="number" id="watts" placeholder="Example: 75" min="0.01" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Daily Usage (Hours)</label>
+            <input type="number" id="hours" placeholder="Example: 8" min="0" max="24" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="quantity" value="1" min="1" step="1" required>
+        </div>
+
+        <button type="submit" class="add-btn">Add Appliance</button>
+    </form>
+</section>
+
+<section class="history">
+    <h2 class="section-title">📊 Appliance History</h2>
+    <div id="applianceList">
+        <p class="empty">No appliances added yet.</p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    PowerPause © 2026 | Smart Electricity Usage Tracker
+</footer>
+
+</div>
+
+<script>
+let appliances = JSON.parse(localStorage.getItem("powerPauseData")) || [];
+
+const form = document.getElementById("applianceForm");
+const rateInput = document.getElementById("rate");
+
+function saveData() {
+    localStorage.setItem("powerPauseData", JSON.stringify(appliances));
+}
+
+function calculateDaily(item) {
+    return (item.watts * item.hours * item.quantity) / 1000;
+}
+
+function render() {
+    const list = document.getElementById("applianceList");
+    const rate = Math.max(0, Number(rateInput.value) || 0);
+
+    list.innerHTML = "";
+
+    let dailyTotal = 0;
+
+    appliances.forEach((item, index) => {
+        const daily = calculateDaily(item);
+        dailyTotal += daily;
+
+        const div = document.createElement("div");
+        div.className = "history-item";
+
+        const title = document.createElement("h3");
+        title.textContent = item.name;
+
+        const details = document.createElement("p");
+        details.textContent =
+            item.watts + " W × " + item.hours +
+            " hours × " + item.quantity + " appliance(s)";
+
+        const usage = document.createElement("p");
+        usage.textContent = "Daily usage: " + daily.toFixed(2) + " kWh";
+
+        const cost = document.createElement("p");
+        cost.textContent = "Estimated monthly cost: ₹" +
+            (daily * 30 * rate).toFixed(2);
+
+        const del = document.createElement("button");
+        del.className = "delete-btn";
+        del.textContent = "Delete";
+        del.addEventListener("click", () => deleteAppliance(index));
+
+        div.append(title, details, usage, cost, del);
+        list.appendChild(div);
+    });
+
+    if (appliances.length === 0) {
+        list.innerHTML = '<p class="empty">No appliances added yet.</p>';
+    }
+
+    document.getElementById("totalDevices").textContent =
+        appliances.reduce((sum, item) => sum + item.quantity, 0);
+
+    document.getElementById("dailyUsage").textContent =
+        dailyTotal.toFixed(2) + " kWh";
+
+    document.getElementById("monthlyCost").textContent =
+        "₹" + (dailyTotal * 30 * rate).toFixed(2);
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const watts = Number(document.getElementById("watts").value);
+    const hours = Number(document.getElementById("hours").value);
+    const quantity = Number(document.getElementById("quantity").value);
+
+    if (!name || watts <= 0 || hours < 0 || hours > 24 ||
+        quantity < 1 || !Number.isInteger(quantity)) {
+        alert("Please enter valid appliance details.");
+        return;
+    }
+
+    appliances.push({ name, watts, hours, quantity });
+
+    saveData();
+    render();
+    form.reset();
+    document.getElementById("quantity").value = 1;
+});
+
+function deleteAppliance(index) {
+    appliances.splice(index, 1);
+    saveData();
+    render();
+}
+
+rateInput.addEventListener("input", render);
+
+render();
+</script>
+
+</body>
+</html>
